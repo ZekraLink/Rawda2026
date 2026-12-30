@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rawda</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Alexandria:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#5a1834;
+  --gold:#c8964a;
+  --gold-light:#f5e1b8;
+  --paper:#fffaf4;
+  --a:#fde9e7;
+  --b:#f4c7c5;
+  --acc:#a8325a;
+  --acc-dark:#7d1f42;
+  --glass:rgba(255, 250, 244, 0.75);
+  --shadow:0 20px 50px rgba(90, 24, 52, 0.14);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{
+  background:radial-gradient(circle at 15% 15%, var(--paper) 0%, var(--a) 45%, var(--b) 100%);
+  background-attachment:fixed;
+}
+body{
+  display:flex;
+  flex-direction:column;
+  color:var(--ink);
+  font:400 1rem/1.8 'Alexandria',sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+header{
+  position:relative;z-index:2;
+  padding:12px 16px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.brand{
+  font:700 1.7rem/1 'Dancing Script',cursive;
+  color:var(--acc-dark);
+  text-shadow:0 2px 10px rgba(255,255,255,.8);
+}
+.dots{display:flex;gap:6px;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.2;transition:.4s ease}
+.dot.active{width:24px;border-radius:10px;background:var(--acc);opacity:1}
+
+footer{
+  position:relative;z-index:2;
+  font:600 .82rem 'Alexandria',sans-serif;
+  padding:8px;opacity:.75;
+}
+
+main{
+  position:relative;z-index:2;
+  flex:1;min-height:0;
+  overflow-y:auto;overflow-x:hidden;
+  display:flex;
+  padding:10px 16px 20px;
+}
+section{
+  display:none;margin:auto;
+  width:min(100%, 480px);
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,.78);
+  border-radius:28px;
+  padding:28px 20px;
+  box-shadow:var(--shadow);
+}
+section.on{display:block;animation:cardIn .7s cubic-bezier(.22,1,.36,1)}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(28px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+h1{font:700 clamp(1.9rem, 7vw, 2.8rem)/1.45 'Aref Ruqaa',serif;margin:0 0 6px;color:var(--acc-dark)}
+
+/* موضع الأرقام بألوان ذهبي وأصفر مع حدود داكنة */
+.occ-num{
+  position:relative;
+  width:min(100%, 260px);
+  height:148px;
+  margin:2px auto 14px;
+  font-family:'Alexandria',sans-serif;
+  font-weight:900;
+  font-style:italic;
+  line-height:1;
+}
+.occ-num span{
+  position:absolute;
+  -webkit-text-stroke:2.6px #2d1b06;
+  paint-order:stroke fill;
+  text-shadow:0 4px 0 #2d1b06;
+  user-select:none;
+}
+.occ-num .n-top{
+  top:4px;
+  left:44%;
+  transform:translateX(-50%) rotate(-8deg);
+  font-size:clamp(2.3rem, 9.5vw, 3.1rem);
+  color:#ffd84d;
+}
+.occ-num .n-emoji{
+  top:2px;
+  left:64%;
+  font-style:normal;
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  font-size:clamp(2.3rem, 9.5vw, 3.1rem);
+  transform:rotate(10deg);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));
+}
+.occ-num .n-mid{
+  top:52px;
+  left:12%;
+  transform:rotate(-8deg);
+  font-size:clamp(2.5rem, 10.5vw, 3.5rem);
+  color:#e5b342;
+}
+.occ-num .n-bot{
+  bottom:2px;
+  left:46%;
+  transform:rotate(-6deg);
+  font-size:clamp(2rem, 8.5vw, 2.8rem);
+  color:#ffe673;
+}
+
+p.sub{margin:0 0 18px;font-size:.95rem;opacity:.85}
+
+button{
+  font:600 .98rem 'Alexandria',sans-serif;
+  background:linear-gradient(135deg, var(--acc), var(--acc-dark));
+  color:#fff;border:0;border-radius:50px;
+  padding:13px 34px;margin-top:18px;cursor:pointer;
+  box-shadow:0 10px 24px rgba(125,31,66,.28);
+  transition:transform .2s, box-shadow .2s, opacity .3s;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(125,31,66,.35)}
+button:active{transform:scale(.96)}
+button.secondary{
+  background:var(--paper);color:var(--ink);
+  border:1.5px solid var(--gold);box-shadow:0 6px 16px rgba(90,24,52,.08);
+}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn-row button{margin-top:0}
+
+input{
+  display:block;width:min(88%, 260px);margin:14px auto 0;
+  padding:12px 18px;border:2px solid rgba(200,150,74,.5);
+  border-radius:50px;background:var(--paper);color:var(--ink);
+  font:600 1.15rem 'Alexandria',sans-serif;text-align:center;outline:none;transition:.3s;
+}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(168,50,90,.12)}
+#err{min-height:1.5em;margin:6px 0 0;font-size:.88rem;color:#b3261e;font-weight:600}
+
+/* الظرف ثلاثي الأبعاد */
+#env-wrap{position:relative;width:min(84vw,310px);height:200px;margin:24px auto 12px;cursor:pointer;perspective:900px}
+#env{position:relative;width:100%;height:100%;border-radius:14px;background:#f7dfd9;box-shadow:0 18px 40px rgba(90,24,52,.22)}
+.env-letter{
+  position:absolute;left:10px;right:10px;bottom:10px;height:170px;
+  background:var(--paper);border-radius:10px;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font:700 1.3rem 'Aref Ruqaa',serif;color:var(--acc-dark);
+  transition:transform .7s cubic-bezier(.22,1,.36,1) .25s;z-index:1;
+}
+.env-body{position:absolute;inset:0;background:linear-gradient(180deg,#f3c6c4,#e7b0ad);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:14px;z-index:2}
+.env-flap{position:absolute;inset:0;background:linear-gradient(180deg,#e5a9a7,#f4c7c5);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:14px 14px 0 0;transform-origin:top center;transition:transform .6s cubic-bezier(.22,1,.36,1);z-index:3}
+.env-seal{
+  position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+  width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e06389,#7d1f42);color:#ffe9c4;
+  font:700 2rem/64px 'Dancing Script',cursive;
+  box-shadow:0 6px 16px rgba(90,24,52,.35);border:2px solid rgba(255,233,196,.4);
+  z-index:4;transition:transform .45s,opacity .4s;
+}
+#env-wrap.open .env-flap{transform:rotateX(180deg);z-index:0}
+#env-wrap.open .env-seal{transform:translate(-50%,-50%) scale(1.6);opacity:0;pointer-events:none}
+#env-wrap.open .env-letter{transform:translateY(-52px)}
+
+#msg{
+  background:var(--paper);
+  background-image:radial-gradient(var(--gold) .6px, transparent .6px);
+  background-size:22px 22px;
+  border:1.5px solid var(--gold);outline:6px solid rgba(255,250,244,.8);
+  border-radius:18px;margin:14px 4px;padding:24px 18px;min-height:200px;
+  white-space:pre-wrap;font:700 1.35rem/2.1 'Aref Ruqaa',serif;color:var(--ink);
+  box-shadow:0 16px 34px rgba(90,24,52,.12);
+}
+
+#cover{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:10;display:none;transition:opacity 1s ease;cursor:pointer}
+a{color:var(--acc-dark);font-weight:700;text-decoration:none;border-bottom:1.5px dashed var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- 🎵 ضع رابط الأغنية هنا (MP3 مباشر) وهتشتغل تلقائياً -->
+<audio id="bgm" loop preload="auto" playsinline></audio>
+
+<header>
+  <div class="brand" dir="ltr">Zekra link</div>
+  <div class="dots" id="dots"></div>
+</header>
+
+<main>
+  <!-- 1. كلمة السر -->
+  <section class="on">
+    <h1>فيه ذكرى مستنياكي</h1>
+    <p class="sub">اتعملت مخصوص علشانك.. جاهز
+        كلمة السر هي حد انا بقولك اني مش بطيقه؟</p>
+    <input id="pw" type="password" dir="ltr" autocomplete="off" placeholder="اكتب كلمة السر" aria-label="كلمة السر">
+    <p id="err" role="alert"></p>
+    <button class="go">افتح الهدية</button>
+  </section>
+
+  <!-- 2. الظرف -->
+  <section>
+    <h1 id="hi"></h1>
+    <p class="sub"> دوس عليه.</p>
+    <div id="env-wrap" role="button" aria-label="افتح الظرف">
+      <div id="env">
+        <div class="env-letter">رسالة ليكي ♥</div>
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">Z</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. الرسالة -->
+  <section>
+    <div class="occ-num" id="occ" dir="ltr"></div>
+    <div id="msg" dir="auto"></div>
+    <button class="go">كمّلي للمفاجأة</button>
+  </section>
+
+  <!-- 4. النهاية -->
+  <section>
+    <h1>الذكرى الحلوة بتفضل</h1>
+    <p class="sub">واللينك ده هيفضل معاكي على طول ♥</p>
+    <div class="btn-row">
+      <button class="go secondary">↺ من الأول</button>
+    </div>
+    <p id="order" style="margin-top:20px;font-size:.9rem"></p>
+  </section>
+</main>
+
+<footer>صُنع بحب · <bdi>Zekra link</bdi></footer>
+<canvas id="cover" aria-label="امسح الطبقة الدهبي"></canvas>
+
+<script>
+// ✏️ عدّل بيانات كل هدية من هنا بس:
+const NAME = `رورووووووووو🙉🙉`;
+const OCC_TOP = `25`;    // مكان الـ 11 في الصورة
+const OCC_EMOJI = `😍`;  // الإيموجي اللي جنبها
+const OCC_MID = `20`;    // الرقم اللي تحت على الشمال
+const OCC_BOT = `27`;    // الرقم اللي تحت على اليمين
+const PASSWORD = `عبدالرحمن`;
+const THEME = `rose`; // rose | lavender | sage | sky
+
+// 🎵 رابط الأغنية المباشر (MP3) - هتشتغل تلقائياً بعد أول تفاعل
+const SONG_URL = `اغنية أنا وانت - موقع مطبعه.mp3`;
+
+const MESSAGE = `رورو ، أنا بجد مبسوطة أوي إنك كنتِ من الناس الجميلة اللي دخلت حياتي، الحسنة الوحيدة اللي قبلتها من شروق ☝️😂 . إنتِ من أطيب وأجدع الناس اللي قابلتهم، ومن الناس اللي وجودها بيخلي الأيام ألطف، حتى لو إنتِ ساعات بتكوني سبب في جزء من الصداع اللي عندي 😂❤️
+
+أنا ممتنة أوي إن عندي صاحبة زيك، أقدر أرغي معاها وأحكيلها كل حاجة وأشتكيلها من الدنيا ومن الناس ومن نفسي كمان، من غير ما أحتاج اني افكر في الكلام قبل ما أقوله. ويا رب نفضل كده دايمًا، نسمع لبعض ونشجع بعض ونشارك بعض كل تفاصيل حياتنا، الحلو منها واللي يجيب الضغط 😂😭
+
+بس عندي شوية أمنيات ليكي في السنة الجديدة، أولها إنك تعقلي كده شوية، يعني مش بطلب المستحيل وتبعدي بقا عن الشخص اللي انا مش مرتحاله ده ، بس نشوف بوادر نضج كده السنة دي 😂 وثانيا وده أهم حاجة، يا رب تحوّلي بقى علشان ندخل مشروع التخرج مع بعض، أنا مش مستعدة أني أوجه العيال دي لوحدي، لازم تبقي جنبي وإحنا بنكتشف إن التيم كله كان غلط، وإن محدش فاهم حاجة، وإن كل واحد عنده ظروف، وإحنا الاتنين اللي اللي بنفكر هنخلص ازاي  وشايلين همّه وشايلين نفسنا بالعافية 😂😂
+
+عايزة ألاقي حد أشتكيله من التيم، ونقعد نحلل كل رسالة في الجروب كأننا بنحل قضية جنائية اه في الاخر بيطلع مشهد من خيالنا ، ونقعد نقول هو ليه مردش؟ هو شاف ومردش ليه؟ هو إحنا اللي بنبالغ ولا الناس دي فعلًا محتاجة تتربى؟ بس هما فعلا بيبقوا محتاجين بتربوا😂😭 وعايزة نفضل نبعت لبعض إننا هنبدأ من بكرة، وبكرة دي تيجي ونقضي اليوم كله بنشتكي إننا لسه مبدأناش.
+
+وطبعًا اتمني انك تصحي من اول رنة مش لازم اجري وراكي وارن علي طنط أو أنك تصحي وتنامي تاني وتوصلي متأخر في الاخر😂😂
+
+بس بعيدًا عن كل ده، أتمنى السنة دي تكون حلوة عليكي أوي، وتحققي كل اللي نفسك فيه، وتفرحي وتنجحي وتكوني مبسوطة ومرتاحة، وربنا يعوضك عن أي حاجة وحشة ويكتبلك كل الخير اللي تستاهليه ويبعد عنك عبدالرحمن علشان مش مرتحتله ومحمد شعبان علشان انا وهو مش بنطيق بعض واضحة يعني .
+
+وعايزاكي تعرفي إني بجد بحبك وممتنة إنك في حياتي، وإنك بقيتي من الناس اللي ليها مكانة كبيرة عندي. ويا رب نفضل مع بعض في كل المراحل الجاية، ونفضل نضحك ونرغي ونشتكي ونكبر سوا.
+
+كل سنة وإنتِ طيبة يا حبيبتي، ويا رب السنة دي  نخلص مشروع التخرج، ونطلع منه بشهادة التخرج مش واحنا مقطعين مع الناس  😂😂❤️ بحبك يا رورو، وربنا يديمك ليا بكل جنانك ده ❤️ 
+`;
+
+const CONTACT = ``;
+</script>
+
+<script>
+const $=i=>document.getElementById(i), R=Math.random;
+
+const THEMES={
+  rose:['#fde9e7','#f4c7c5','#a8325a','#7d1f42','#5a1834'],
+  lavender:['#f0e8fb','#d4c4ef','#6d4aa8','#4f3280','#3a225e'],
+  sage:['#e9f2e7','#c5dbc3','#3f7a5a','#2c5941','#1f402f'],
+  sky:['#e5f0fb','#bfd8f0','#34689c','#234b73','#1a3754']
+};
+const T = THEMES[THEME] || THEMES.rose;
+['--a','--b','--acc','--acc-dark','--ink'].forEach((k,i)=>document.documentElement.style.setProperty(k,T[i]));
+
+$('hi').textContent='أهلاً '+NAME;
+$('occ').innerHTML=`
+  <span class="n-top">${OCC_TOP}</span>
+  <span class="n-emoji">${OCC_EMOJI}</span>
+  <span class="n-mid">${OCC_MID}</span>
+  <span class="n-bot">${OCC_BOT}</span>
+`;
+if(CONTACT){
+  $('order').textContent='عايز هدية زي دي؟ ';
+  const e=document.createElement(/^https?:/.test(CONTACT)?'a':'bdi');
+  e.textContent=CONTACT;
+  if(e.tagName==='A'){e.href=CONTACT;e.target='_blank'}
+  $('order').append(e);
+}
+
+// تشغيل الأغنية تلقائياً
+const bgm=$('bgm');
+if(SONG_URL.trim()) bgm.src=SONG_URL.trim();
+function tryAutoPlaySong(){
+  if(!SONG_URL.trim()) return;
+  bgm.play().catch(()=>{});
+}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,tryAutoPlaySong,{once:true}));
+
+// خلفية القلوب والبالونات
+const F=$('fx'), z=F.getContext('2d');
+let W,H,party=false;
+const fit=()=>{W=F.width=innerWidth;H=F.height=innerHeight};
+fit();addEventListener('resize',fit);
+const P=Array.from({length:28},()=>({x:R(),y:R(),s:10+R()*16,v:.3+R()*.8,c:['#e58aa0','#d9a85c','#b98ad0','#8ab5d0'][R()*4|0]}));
+(function draw(t=0){
+  z.clearRect(0,0,W,H);
+  for(const p of P){
+    const y=H+60-((p.y*H+t*p.v*.035)%(H+120)), x=p.x*W+Math.sin(t/900+p.y*9)*16;
+    z.fillStyle=p.c;
+    if(party){
+      z.globalAlpha=.85;z.beginPath();z.ellipse(x,y,p.s,p.s*1.25,0,0,7);z.fill();
+      z.strokeStyle=p.c;z.lineWidth=1.2;z.beginPath();z.moveTo(x,y+p.s*1.25);z.quadraticCurveTo(x+9,y+p.s*2,x,y+p.s*3);z.stroke();
+    }else{z.globalAlpha=.35;z.font=p.s+'px serif';z.fillText('♥',x,y)}
+  }
+  z.globalAlpha=1;requestAnimationFrame(draw);
+})();
+
+// التنقل
+const sc=[...document.querySelectorAll('section')];
+const dotsWrap=$('dots');
+sc.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');dotsWrap.append(d)});
+const dots=[...dotsWrap.children];
+
+let at=0,typing;
+function next(){
+  sc[at].classList.remove('on');
+  at=(at+1)%sc.length;
+  sc[at].classList.add('on');
+  dots.forEach((d,i)=>d.classList.toggle('active',i===at));
+  document.querySelector('main').scrollTop=0;
+  clearInterval(typing);
+  party=at===sc.length-1;
+  $('env-wrap').classList.remove('open');
+  if(sc[at].querySelector('#msg')){
+    const m=[...MESSAGE];let i=0;$('msg').textContent='';
+    typing=setInterval(()=>{$('msg').textContent+=m[i++];if(i>=m.length)clearInterval(typing)},50);
+  }
+}
+
+// الطبقة الدهبي
+const C=$('cover'),q=C.getContext('2d');let px=null,py,n=0;
+function cover(){
+  const w=C.width=innerWidth,h=C.height=innerHeight;
+  C.style.display='block';C.style.opacity=1;C.style.pointerEvents='';
+  q.globalCompositeOperation='source-over';
+  const g=q.createLinearGradient(0,0,w,h);
+  ['#a87932','#f7e2a8','#c99b55','#faebc0','#9e702b'].forEach((c,i)=>g.addColorStop(i/4,c));
+  q.fillStyle=g;q.fillRect(0,0,w,h);
+  for(let i=0;i<1100;i++){q.fillStyle='#fff9e688';q.fillRect(R()*w,R()*h,2.2,2.2)}
+  q.fillStyle='#522d0a';q.textAlign='center';q.font="700 32px 'Aref Ruqaa',serif";
+  q.fillText('امسحي وشوف مفاجأتك ✨',w/2,h/2,w-40);
+  q.globalCompositeOperation='destination-out';q.lineWidth=95;q.lineCap=q.lineJoin='round';
+}
+C.onpointerdown=C.onpointermove=e=>{
+  const X=e.clientX,Y=e.clientY;q.beginPath();q.moveTo(px??X,py??Y);q.lineTo(X+.1,Y);q.stroke();px=X;py=Y;
+  if(++n%10===0){
+    const d=q.getImageData(0,0,C.width,C.height).data;let a=0,all=0;
+    for(let i=3;i<d.length;i+=388){all++;if(d[i]<60)a++}
+    if(a/all>.42){C.style.opacity=0;C.style.pointerEvents='none';setTimeout(()=>C.style.display='none',1000)}
+  }
+};
+C.onpointerup=C.onpointerleave=C.onpointercancel=()=>px=null;
+
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{
+  if(at===0){
+    if($('pw').value.trim()!==PASSWORD){$('err').textContent='كلمة السر غلط، جرّب تاني';return}
+    $('err').textContent='';$('pw').value='';
+    tryAutoPlaySong();
+    cover();
+  }
+  next();
+});
+$('pw').onkeydown=e=>{if(e.key==='Enter')sc[0].querySelector('.go').click()};
+$('env-wrap').onclick=()=>{if($('env-wrap').classList.contains('open'))return;$('env-wrap').classList.add('open');setTimeout(next,950)};
+</script>
+</body>
+</html>
